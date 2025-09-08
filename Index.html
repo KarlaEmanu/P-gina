@@ -1,71 +1,168 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tipografia</title>
+    <title>Calculadora</title>
     <style>
-        body{
-            margin-left: 50px;
-            margin-right: 50px;
-        }
-        h1{
-            text-align: center;
-        }
-        h2{
-            text-align: start;
-        }
-        h3{
-            text-align: end;
+        /* Reset básico para remover margens e paddings padrão, além de usar uma fonte moderna e garantir layout consistente */
+        *{
+            margin: 0; /* Remove margem externa de todos os elementos */
+            padding: 0; /* Remove espaçamento interno de todos os elementos */
+            box-sizing: border-box; /* Faz com que o padding e a borda sejam incluídos na largura total do elemento */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Define uma fonte limpa e legível */
         }
 
-        #p1{
-            font-family: Arial, Helvetica, sans-serif;
-            text-align: justify;
+        /* Estilo para o corpo da página */
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298); /* Define um fundo com gradiente azul em 135 graus */
+            height: 100vh; /* Faz o body ocupar toda a altura da janela */
+            display: flex; /* Utiliza Flexbox para centralizar o conteúdo */
+            justify-content: center; /* Centraliza horizontalmente */
+            align-items: center; /* Centraliza verticalmente */
         }
-        #p2{
-            font-family: 'Times New Roman', Times, serif ;
-            text-align: right;
+
+        /* Estiliza a tag <main>, onde está a calculadora */
+        main {
+            background-color: #1c1c1c; /* Cor de fundo escura para destacar a calculadora */
+            padding: 30px; /* Espaçamento interno em todos os lados */
+            border-radius: 20px; /* Cantos arredondados */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4); /* Sombra ao redor para efeito de profundidade */
         }
-        #p3{
-            font-family: cursive;
-            text-align: left;
+
+        /* Estiliza o título da calculadora */
+        h1 {
+            color: #fff; /* Cor branca no texto */
+            text-align: center; /* Centraliza o texto */
+            margin-bottom: 20px; /* Espaço inferior abaixo do título */
+            font-size: 28px; /* Tamanho da fonte */
         }
-        #p4{
-            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-            text-align: left;
-            text-indent: 40px;
+
+        /* Estiliza o formulário */
+        form {
+            display: flex; /* Flexbox para layout em coluna */
+            flex-direction: column; /* Coloca os elementos um abaixo do outro */
+            gap: 15px; /* Espaço entre os elementos do formulário */
         }
-        #p5{
-            text-align: left;
-            text-indent: 200px;
+
+        /* Estilo para o campo de entrada da expressão */
+        input[name="expressao"] {
+            background-color: #333; /* Fundo escuro do campo */
+            color: #0f0; /* Cor do texto verde */
+            font-size: 24px; /* Tamanho grande para os números */
+            padding: 15px; /* Espaço interno */
+            border: none; /* Remove a borda padrão */
+            border-radius: 10px; /* Cantos arredondados */
+            text-align: right; /* Alinha o texto à direita */
+            pointer-events: none; /* Impede interação com o campo (somente leitura) */ 
         }
-        #p6{
-            text-align: left;
-            line-height: 2em;
+
+        /* Estiliza a área dos botões */
+        .options {
+            display: grid; /* Usa grid layout para organizar os botões */
+            grid-template-columns: repeat(4, 60px); /* Cria 4 colunas com largura de 60px */
+            gap: 10px; /* Espaçamento entre os botões */
+            justify-content: center; /* Centraliza os botões horizontalmente */
+        }
+
+        /* Estilo padrão para cada botão (span) */
+        .options span {
+            background-color: #e0e0e0; /* Cor de fundo cinza claro */
+            padding: 15px; /* Espaço interno */
+            font-size: 18px; /* Tamanho da fonte dos botões */
+            text-align: center; /* Centraliza o conteúdo dentro do botão */
+            border-radius: 12px; /* Cantos arredondados */
+            cursor: pointer; /* Altera o cursor para indicar que é clicável */
+            transition: all 0.2s ease-in-out; /* Transição suave para hover e transformações */
+            user-select: none; /* Impede que o texto seja selecionado ao clicar */
+            font-weight: bold; /* Deixa o texto em negrito */
+        }
+
+        /* Efeito ao passar o mouse sobre os botões */
+        .options span:hover {
+            background-color: #d0d0d0; /* Muda a cor de fundo no hover */
+            transform: scale(1.05); /* Aumenta ligeiramente o botão */
+        }
+
+        /* Estiliza o botão especial LIMPA */
+        .options span.limpa {
+            grid-column: span 4; /* Faz com que ocupe as 4 colunas da grade */
+            background-color: #d9534f; /* Vermelho escuro */
+            color: white; /* Texto branco */
+        }
+
+        /* Efeito hover no botão LIMPA */
+        .options span.limpa:hover {
+            background-color: #c9302c; /* Vermelho mais escuro ao passar o mouse */
         }
     </style>
 </head>
 <body>
-    <h1>Tipografia</h1>
-    <h2>Nesta aula vamos alinhar fontes</h2>
-    <h3>Vamos alinhar as fontes de modo justificado (justify)</h3>
-    <p id="p1">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, cupiditate nihil totam eaque doloribus doloremque inventore porro quidem ea ut aliquam quam vero maxime cumque necessitatibus ab neque. Dolor quisquam laudantium id soluta magni distinctio impedit, itaque qui. Hic dicta quibusdam illo eum obcaecati dignissimos, voluptatibus, alias blanditiis, ratione atque corporis. Laboriosam modi veritatis magnam fugit illo quidem sint nesciunt ipsam accusantium, nihil similique, architecto, quos quo nisi praesentium nobis rem autem eaque id asperiores possimus dolor amet fugiat at? Sapiente excepturi eligendi et, laborum rem nihil debitis, voluptatum amet obcaecati dolorum beatae dolores cupiditate pariatur suscipit exercitationem repellat eius autem in molestias. In officia eligendi voluptatum, doloremque ad numquam?</p><br>
+    <main>
+        <h1>Calculadora</h1>
+        <form name="calculadora">
+            <input type="text" name="expressao" readonly />
+            <div class="options">
+                <span>/</span>
+                <span>7</span>
+                <span>8</span>
+                <span>9</span>
+                <span>*</span>
+                <span>4</span>
+                <span>5</span>
+                <span>6</span>
+                <span>-</span>
+                <span>1</span>
+                <span>2</span>
+                <span>3</span>
+                <span>+</span>
+                <span>0</span>
+                <span>,</span>
+                <span>=</span>
+                <span class="limpa">LIMPA</span>
+            </div>
+        </form>
+    </main>
 
-    <h3>Vamos alinhar as fontes a direita (right)</h3>
-    <p id="p2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae quisquam quaerat cupiditate error consequuntur ad possimus consectetur amet aliquam aspernatur doloremque blanditiis aut nemo harum exercitationem, ut accusantium fugiat iste sit voluptates laudantium, maxime nisi aliquid quibusdam. Labore ipsa aspernatur quis animi vel incidunt nam molestias voluptates commodi reiciendis nisi quasi accusantium repellat enim tenetur, molestiae doloribus eaque ab repudiandae ipsam impedit neque assumenda. Voluptate quod earum quisquam architecto eum ab consectetur illo, veritatis, corrupti aliquid velit maiores alias odio hic praesentium aspernatur, impedit aliquam maxime! Pariatur, harum debitis? Explicabo incidunt dolores nihil officia hic iusto voluptates nesciunt adipisci doloremque.</p><br>
+    <script>
+        // Seleciona todos os elementos <span> dentro do <form> (que são os botões da calculadora)
+        document.querySelectorAll('form span').forEach(item => {
+        // Adiciona um ouvinte de evento de clique em cada botão
+        item.addEventListener('click', () => {
 
-    <h3>Vamos alinhar as fontes a esquerda (left)</h3>
-    <p id="p3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum ad animi impedit itaque facilis repellendus eligendi ipsa soluta explicabo commodi culpa consequatur voluptatibus inventore fugit nisi similique ut enim deleniti veniam possimus quos, expedita sunt totam. Itaque est minima numquam quis provident odit vel sunt fugiat quasi. Facere, quae dolore rem quasi tempore, sint nam delectus repellendus modi adipisci sit rerum magnam unde soluta blanditiis iusto non temporibus maxime eos dolorem eaque dolorum consectetur. Odit, architecto aperiam id culpa impedit aliquid et enim suscipit asperiores nobis, veniam reiciendis. Quaerat eius asperiores aliquam eum quae veritatis quis voluptatibus cumque iure vel.</p><br>
+            // Quando clicado, chama a função addVal e envia o conteúdo (número ou operador) do botão
+            addVal(item.innerHTML);
+        });
+        });
 
-    <h3>Vamos alinhar as fontes a esquerda com indentação acentuada (indent)</h3>
-    <p id="p4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo delectus quasi sunt natus deserunt, magnam quaerat, commodi labore inventore obcaecati quod sed repudiandae! Praesentium dignissimos dolorum odio amet vero, exercitationem totam. Aspernatur voluptatum doloribus nostrum dolor libero aperiam facilis, quo fugiat eius! Consequatur, corrupti minus odio harum eos laborum quia atque eaque voluptatem praesentium nemo expedita velit, voluptatum, ipsum inventore alias dignissimos aperiam rem? Aut architecto doloribus exercitationem inventore labore magnam temporibus nulla voluptas incidunt esse assumenda possimus libero deleniti quos quam amet reiciendis nemo, quia ab numquam accusantium repellendus cupiditate veniam! Nostrum modi sed architecto nisi ipsum sunt amet?</p><br>
+        // Função que trata o valor clicado e atualiza o campo de expressão
+        function addVal(valor) {
 
-    <h3>Vamos alinhar as fontes a esquerda com a indentação muito acentuada (indent)</h3>
-    <p id="p5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab, non voluptatem iusto culpa suscipit enim voluptatum nihil sequi ipsa asperiores ea, quisquam sunt a odit obcaecati dolorum iure ut? Voluptate, hic. Velit obcaecati magnam voluptatum harum perferendis! Dolores perspiciatis libero a iste laborum quaerat assumenda. Accusamus nulla ad autem quidem eligendi velit qui quam ipsa dolorum officia error natus nam alias recusandae laborum at ratione ullam iusto optio modi omnis aut, sapiente illo tempore. Ullam id quos excepturi voluptatibus voluptatem repellat nisi reprehenderit iure eum voluptate nulla facere ad, quam provident, debitis officia consequuntur exercitationem pariatur eligendi culpa! Ipsam, quasi.</p><br>
+        // Verifica se o botão clicado foi "LIMPA"
+        if (valor === 'LIMPA') {
 
-    <h3>Vamos alinhar as fontes com um espaçamento maior entre as linhas (line-height)</h3>
-    <p id="p6">Lorem ipsum dolor sit amet consectetur adipisicing elit. A obcaecati, harum numquam optio asperiores architecto distinctio vel eum quidem illo sunt sequi sed cumque autem corporis quas dicta eligendi, tenetur totam. Similique totam tempora temporibus dolore atque, nisi vero, suscipit ex error esse facilis, magni laudantium voluptatum labore sint iste? Sunt in distinctio qui at rem iusto velit, nulla recusandae mollitia facere eum dignissimos? Omnis asperiores minus tenetur placeat temporibus, saepe incidunt iure voluptates ut maxime eius consequuntur non esse. Commodi, rerum. Sunt quibusdam in tempora fugit exercitationem recusandae, quam laborum id cum vel, culpa expedita quo deleniti sit voluptatum.</p><br>
-    
+            // Se for, limpa o conteúdo do campo da expressão
+            document.calculadora.expressao.value = '';
+
+        // Se o botão clicado for "=" (igual), realiza o cálculo
+        } else if (valor === '=') {
+            try {
+                // Substitui vírgulas por pontos para compatibilidade com eval()
+                let resultado = eval(document.calculadora.expressao.value.replaceAll(',', '.'));
+
+                // Converte o resultado para string e substitui ponto por vírgula novamente
+                document.calculadora.expressao.value = resultado.toString().replaceAll('.',',');
+
+            } catch (e) {
+                // Se ocorrer algum erro (ex: expressão inválida), exibe "Erro"
+                document.calculadora.expressao.value = 'Erro';
+            }
+        
+        // Caso contrário (qualquer outro botão), adiciona o valor clicado à expressão
+        } else {
+            document.calculadora.expressao.value += valor;
+        }
+        }
+    </script>
 </body>
 </html>
